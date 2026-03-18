@@ -1,0 +1,72 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<title>Auth Demo</title>
+</head>
+
+<body>
+
+<h2>Login</h2>
+
+<input id="username" placeholder="username"/>
+<input id="password" placeholder="password"/>
+
+<button onclick="login()">Login</button>
+
+<br><br>
+
+<button onclick="getProfile()">Get Profile</button>
+
+<pre id="result"></pre>
+
+<script>
+
+let accessToken = "";
+
+async function login(){
+
+const username = document.getElementById("username").value;
+const password = document.getElementById("password").value;
+
+const response = await fetch("http://localhost:5000/auth/login",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+credentials:"include",
+body:JSON.stringify({
+username,
+password
+})
+});
+
+const data = await response.json();
+
+accessToken = data.accessToken;
+
+document.getElementById("result").innerText = "Login Successful man ";
+
+}
+
+async function getProfile(){
+
+const response = await fetch("http://localhost:5000/auth/profile",{
+
+headers:{
+Authorization:`Bearer ${accessToken}`
+},
+
+credentials:"include"
+
+});
+
+const data = await response.json();
+
+document.getElementById("result").innerText = JSON.stringify(data,null,2);
+
+}
+
+</script>
+
+</body>
+</html> -->
